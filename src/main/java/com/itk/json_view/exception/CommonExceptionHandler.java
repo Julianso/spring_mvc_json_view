@@ -1,5 +1,7 @@
 package com.itk.json_view.exception;
 
+import com.itk.json_view.exception.books.BookAlreadyExistsException;
+import com.itk.json_view.exception.books.BookNotFoundException;
 import com.itk.json_view.exception.users.UserAlreadyExistsException;
 import com.itk.json_view.exception.users.UserNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -45,4 +47,15 @@ public class CommonExceptionHandler {
     }
 
 
+    @ExceptionHandler(BookNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseEntity<String> handleBookNotFoundException(BookNotFoundException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(BookAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ResponseEntity<String> handleBookAlreadyExistsException(BookAlreadyExistsException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    }
 }

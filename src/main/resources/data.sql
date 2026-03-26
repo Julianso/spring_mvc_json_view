@@ -41,3 +41,30 @@ CREATE TABLE IF NOT EXISTS itk_order_items (
 INSERT INTO itk_order_items (order_id, item) VALUES (1, 'iPhone 17 Pro Max');
 INSERT INTO itk_order_items (order_id, item) VALUES (2, 'Ahmad tea bergamot');
 INSERT INTO itk_order_items (order_id, item) VALUES (3, 'Playstation 5 Pro');
+
+CREATE TABLE IF NOT EXISTS itk_author (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+INSERT INTO itk_author (name) VALUES ('Tuomas');
+INSERT INTO itk_author (name) VALUES ('Arron');
+
+CREATE TABLE IF NOT EXISTS itk_book (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+INSERT INTO itk_book (name) VALUES ('Sports forecasting theory');
+INSERT INTO itk_book (name) VALUES ('String theory fundamentals');
+
+CREATE TABLE IF NOT EXISTS itk_book_author (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    book_id BIGINT,
+    author_id BIGINT,
+    FOREIGN KEY (book_id) REFERENCES itk_book (id),
+    FOREIGN KEY (author_id) REFERENCES itk_author (id)
+);
+
+INSERT INTO itk_book_author (book_id, author_id) VALUES (1, 1);
+INSERT INTO itk_book_author (book_id, author_id) VALUES (2, 2);
