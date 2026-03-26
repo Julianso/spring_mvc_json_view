@@ -49,6 +49,33 @@ INSERT INTO itk_order_status (id, status) VALUES (3, 'completed');
 
 
 
+DROP TABLE IF EXISTS itk_author CASCADE;
+CREATE TABLE IF NOT EXISTS itk_author (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+INSERT INTO itk_author (name) VALUES ('Tuomas');
+INSERT INTO itk_author (name) VALUES ('Arron');
+
+DROP TABLE IF EXISTS itk_book CASCADE;
+CREATE TABLE IF NOT EXISTS itk_book (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+INSERT INTO itk_book (name) VALUES ('Sports forecasting theory');
+INSERT INTO itk_book (name) VALUES ('String theory fundamentals');
 
 
+DROP TABLE IF EXISTS itk_book_author CASCADE;
+CREATE TABLE IF NOT EXISTS itk_book_author (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    book_id BIGINT,
+    author_id BIGINT,
+    FOREIGN KEY (book_id) REFERENCES itk_book (id),
+    FOREIGN KEY (author_id) REFERENCES itk_author (id)
+);
 
+INSERT INTO itk_book_author (book_id, author_id) VALUES (1, 1);
+INSERT INTO itk_book_author (book_id, author_id) VALUES (2, 2);
