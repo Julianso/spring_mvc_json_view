@@ -2,6 +2,9 @@ package com.itk.json_view.exception;
 
 import com.itk.json_view.exception.books.BookAlreadyExistsException;
 import com.itk.json_view.exception.books.BookNotFoundException;
+import com.itk.json_view.exception.orders.OrderNotFoundException;
+import com.itk.json_view.exception.orders.ProductAlreadyExistsException;
+import com.itk.json_view.exception.orders.ProductNotFoundException;
 import com.itk.json_view.exception.users.UserAlreadyExistsException;
 import com.itk.json_view.exception.users.UserNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -57,5 +60,23 @@ public class CommonExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ResponseEntity<String> handleBookAlreadyExistsException(BookAlreadyExistsException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseEntity<String> handleOrderNotFoundException(OrderNotFoundException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseEntity<String> handleProductNotFoundException(ProductNotFoundException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ProductAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<String> handleProductAlreadyExistsException(ProductAlreadyExistsException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 }
