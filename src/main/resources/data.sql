@@ -1,14 +1,17 @@
-CREATE TABLE IF NOT EXISTS itk_user (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
+DROP TABLE IF EXISTS itk_customer;
+CREATE TABLE IF NOT EXISTS itk_customer (
+    customer_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
-    city VARCHAR(255) NOT NULL
+    contact_number VARCHAR(255) NOT NULL
 );
 
-INSERT INTO itk_user (name, email, city) VALUES ('Yuliy', 'yuliy.v.p@gmail.com', 'Simferopol');
-INSERT INTO itk_user (name, email, city) VALUES ('Tuomas', 'tuomas@yahoo.com', 'New York City');
-INSERT INTO itk_user (name, email, city) VALUES ('Arron', 'arron@live.com', 'Liverpool');
+INSERT INTO itk_customer (first_name, last_name, email, contact_number) VALUES ('Yuliy', 'Polyakov', 'yuliy.v.p@gmail.com', '+79181234556');
+INSERT INTO itk_customer (first_name, last_name, email, contact_number) VALUES ('Tuomas', 'Newman', 'tuomas@yahoo.com', '+91234567812');
+INSERT INTO itk_customer (first_name, last_name, email, contact_number) VALUES ('Arron', 'Brown', 'arron@live.com', '+67891234567');
 
+DROP TABLE IF EXISTS itk_order_status;
 CREATE TABLE IF NOT EXISTS itk_order_status (
     id BIGINT PRIMARY KEY,
     status VARCHAR(255)
@@ -18,53 +21,44 @@ INSERT INTO itk_order_status (id, status) VALUES (1, 'new');
 INSERT INTO itk_order_status (id, status) VALUES (2, 'delivery');
 INSERT INTO itk_order_status (id, status) VALUES (3, 'completed');
 
+DROP TABLE IF EXISTS itk_product;
+CREATE TABLE IF NOT EXISTS itk_product (
+    product_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    price DECIMAL NOT NULL,
+    quantity_in_stock INT NOT NULL
+);
+
+INSERT INTO itk_product (name, description, price, quantity_in_stock) VALUES ('Jacobs coffee', '', 5, 25);
+INSERT INTO itk_product (name, description, price, quantity_in_stock) VALUES ('Azer tea', '', 3, 10);
+INSERT INTO itk_product (name, description, price, quantity_in_stock) VALUES ('Sugar', '', 1, 15);
+
+DROP TABLE IF EXISTS itk_order;
 CREATE TABLE IF NOT EXISTS itk_order (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT AUTO_INCREMENT PRIMARY KEY,
     status_id BIGINT,
+    order_date DATE,
+    shipping_address VARCHAR(512),
     total_price DECIMAL(10, 2),
-    user_id BIGINT,
-    FOREIGN KEY (user_id) REFERENCES itk_user (id),
+    customer_id BIGINT,
+    FOREIGN KEY (customer_id) REFERENCES itk_customer (customer_id),
     FOREIGN KEY (status_id) REFERENCES itk_order_status (id)
 );
 
-INSERT INTO itk_order (status_id, total_price, user_id) VALUES (1, 600, 1);
-INSERT INTO itk_order (status_id, total_price, user_id) VALUES (2, 300, 2);
-INSERT INTO itk_order (status_id, total_price, user_id) VALUES (3, 1000, 3);
+INSERT INTO itk_order (status_id, order_date, shipping_address, total_price, customer_id) VALUES (1, NOW(), 'Sevastopol, Victory street, 5', 5, 1);
+INSERT INTO itk_order (status_id, order_date, shipping_address, total_price, customer_id) VALUES (2, NOW(), 'Yalta, Shevchenko street, 12', 6, 2);
+INSERT INTO itk_order (status_id, order_date, shipping_address, total_price, customer_id) VALUES (3, NOW(), 'Moscow, Red Square, 1', 3, 3);
 
-CREATE TABLE IF NOT EXISTS itk_order_items (
+DROP TABLE IF EXISTS itk_order_products;
+CREATE TABLE IF NOT EXISTS itk_order_products (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     order_id BIGINT,
-    item VARCHAR(255),
-    FOREIGN KEY (order_id) REFERENCES itk_order (id)
+    product_id BIGINT,
+    FOREIGN KEY (order_id) REFERENCES itk_order (order_id),
+    FOREIGN KEY (product_id) REFERENCES itk_product (product_id)
 );
 
-INSERT INTO itk_order_items (order_id, item) VALUES (1, 'iPhone 17 Pro Max');
-INSERT INTO itk_order_items (order_id, item) VALUES (2, 'Ahmad tea bergamot');
-INSERT INTO itk_order_items (order_id, item) VALUES (3, 'Playstation 5 Pro');
-
-CREATE TABLE IF NOT EXISTS itk_author (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL
-);
-
-INSERT INTO itk_author (name) VALUES ('Tuomas');
-INSERT INTO itk_author (name) VALUES ('Arron');
-
-CREATE TABLE IF NOT EXISTS itk_book (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL
-);
-
-INSERT INTO itk_book (name) VALUES ('Sports forecasting theory');
-INSERT INTO itk_book (name) VALUES ('String theory fundamentals');
-
-CREATE TABLE IF NOT EXISTS itk_book_author (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    book_id BIGINT,
-    author_id BIGINT,
-    FOREIGN KEY (book_id) REFERENCES itk_book (id),
-    FOREIGN KEY (author_id) REFERENCES itk_author (id)
-);
-
-INSERT INTO itk_book_author (book_id, author_id) VALUES (1, 1);
-INSERT INTO itk_book_author (book_id, author_id) VALUES (2, 2);
+INSERT INTO itk_order_products (order_id, product_id) VALUES (1, 1);
+INSERT INTO itk_order_products (order_id, product_id) VALUES (2, 2);
+INSERT INTO itk_order_products (order_id, product_id) VALUES (3, 3);
